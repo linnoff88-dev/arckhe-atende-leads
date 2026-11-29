@@ -546,9 +546,9 @@
   const razao = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
   function previaCor() {
     const c = $('c-cor').value.trim();
-    if (!c) { $('c-cor-pick').value = '#facc15'; $('c-cor-previa').innerHTML = 'Sem cor própria: o chat usa o amarelo do tema.'; return; }
+    if (!c) { $('c-cor-pick').value = '#6c67bd'; $('c-cor-previa').innerHTML = 'Sem cor própria: o chat usa o amarelo do tema.'; return; }
     if (!/^#[0-9a-fA-F]{6}$/.test(c)) { $('c-cor-previa').innerHTML = '<span class="erro">Use o formato #RRGGBB.</span>'; return; }
-    const [t, r] = [['#1a1206', razao(c, '#1a1206')], ['#ffffff', razao(c, '#ffffff')]].sort((a, b) => b[1] - a[1])[0];
+    const [t, r] = [['#0a0a14', razao(c, '#0a0a14')], ['#ffffff', razao(c, '#ffffff')]].sort((a, b) => b[1] - a[1])[0];
     $('c-cor-pick').value = c.toLowerCase();
     $('c-cor-previa').innerHTML = '<span class="amostra" style="background:' + esc(c) + ';color:' + t + '">' + ic('send') + 'Botão Enviar</span> ' +
       (r >= 4.5 ? 'Contraste ' + r.toFixed(1).replace('.', ',') + ':1 — passa (AA).' : '<span class="erro">Contraste ' + r.toFixed(1).replace('.', ',') + ':1 — abaixo de 4,5:1; o servidor vai recusar.</span>');

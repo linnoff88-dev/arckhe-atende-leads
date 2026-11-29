@@ -13,7 +13,7 @@
     AL.aplicarTema(a.tema);
     const raiz = document.documentElement.style;
     if (a.cor_destaque) {
-      const tinta = a.cor_destaque_texto || '#1a1206';
+      const tinta = a.cor_destaque_texto || '#0a0a14';
       const mut = tinta === '#ffffff' ? 'rgba(255,255,255,.85)' : 'rgba(26,18,6,.74)';
       [['--amb', a.cor_destaque], ['--amb-borda', a.cor_destaque], ['--amb-hover', a.cor_destaque], ['--amb-tinta', tinta],
         ['--b-eu', a.cor_destaque], ['--b-eu-tinta', tinta], ['--b-eu-mut', mut], ['--foco', a.cor_destaque]].forEach(([k, v]) => raiz.setProperty(k, v));
