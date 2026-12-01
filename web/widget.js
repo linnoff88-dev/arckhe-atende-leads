@@ -5,7 +5,7 @@
   var URL_PUBLICA = __URL_PUBLICA__;
   var AP = __APARENCIA__;
   var base = (URL_PUBLICA || '').replace(/\/$/, '');
-  var FUNDO = {claro: '#ffffff', escuro: '#0c0c10', marinho: '#0b1524'}[AP.tema] || '#ffffff';
+  var FUNDO = {claro: '#ffffff', escuro: '#0a0a14', marinho: '#0b1524'}[AP.tema] || '#ffffff';
   var cor = AP.cor_destaque || '#6C67BD', tinta = AP.cor_destaque_texto || '#0a0a14';
   var SVG = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" ' +
     'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';

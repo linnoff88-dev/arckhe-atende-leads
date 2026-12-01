@@ -14,13 +14,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -119,9 +119,9 @@
   <a class="brand" href="#top"><span class="emoji">📲</span> atende-leads</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ai" target="_blank" rel="noopener">ARCKHÉ.AI</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-atende-leads/arckhe-ai" target="_blank" rel="noopener">ARCKHÉ.AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-atende-leads/arckhe-ai" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">O que é</a>
@@ -150,7 +150,7 @@
         <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-atende-leads" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Banner do atende-leads: nenhum lead esperando, o agente atende no WhatsApp e chama quem está livre pelo Telegram"></figure>
+    <figure><img src="../capa/capa.png" alt="Banner do atende-leads: nenhum lead esperando, o agente atende no WhatsApp e chama quem está livre pelo Telegram"></figure>
   </div>
 </header>
 
@@ -163,7 +163,7 @@
   <span class="chip">O que é</span>
   <h2>O agente atende, a equipe <span class="amb">fecha</span></h2>
   <p class="sub">O agente cuida da primeira conversa. Quando há chance de venda ou alguém precisa de ajuda, o lead vai para uma pessoa da equipe, na vez certa, e ninguém fica esquecido na fila.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Do WhatsApp ao colaborador livre: agente no WhatsApp, qualifica e dá nota, colaborador livre, alerta no grupo, painel da equipe, fechamento" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Do WhatsApp ao colaborador livre: agente no WhatsApp, qualifica e dá nota, colaborador livre, alerta no grupo, painel da equipe, fechamento" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>💬 Agente no WhatsApp</h3><p>Responde o FAQ, mostra preço só do que está cadastrado, pergunta nome, o que procura e para quando, e dá a nota do lead (quente, morno ou frio). Funciona pela Evolution API.</p></div>
     <div class="card"><h3>🙋 Chama um humano na hora certa</h3><p>Em 3 casos: o lead pede, o agente percebe que precisa (reclamação, problema, dois "não entendi") ou vê chance de venda (preço, "quero comprar", pagamento).</p></div>
@@ -370,7 +370,7 @@
 <span class="c"># sem o instalador: cp .env.exemplo .env, troque todos os segredos do .env</span>
 <span class="c"># e o token_gestor e os códigos em dados/negocio.json (12+ caracteres);</span>
 <span class="c"># com a Evolution junto, ponha EVOLUTION_URL=http://evolution-api:8080 no .env;</span>
-<span class="k">sudo chown</span> -R 1000:1000 /opt/atende-leads/dados   <span class="c"># o container roda como uid 1000</span>
+<span class="k">sudo chown</span> -R 1000:1000 /opt/arckhe-atende-leads/dados   <span class="c"># o container roda como uid 1000</span>
 <span class="k">docker compose up -d --build</span>              <span class="c"># ou, com a Evolution junto:</span>
 <span class="k">docker compose --profile evolution up -d --build</span></pre>
   </div></div>
@@ -405,7 +405,7 @@ leads.seudominio.com { reverse_proxy 127.0.0.1:8080 }</pre>
   <div class="step"><div class="b">7</div><div>
     <h3>Backup diário: um único cron</h3>
     <p>O <code>instalar-vps.sh</code> já instala no crontab do root. Roda dentro do container e copia para fora do volume de dados, numa pasta <code>700</code> com arquivos <code>600</code> (o backup tem dados pessoais), guardando 30 dias.</p>
-<pre>0 3 * * * cd /opt/atende-leads &amp;&amp; <span class="k">docker compose exec</span> -T atende ./atende backup --dados /dados --saida /dados/.backup-cron.tar.gz &amp;&amp; install -d -m 700 /opt/atende-leads-backups &amp;&amp; f=/opt/atende-leads-backups/leads-$(date +\%F).tar.gz &amp;&amp; mv /opt/atende-leads/dados/.backup-cron.tar.gz $f &amp;&amp; chmod 600 $f &amp;&amp; find /opt/atende-leads-backups -name 'leads-*.tar.gz' -mtime +30 -delete <span class="c"># atende-leads-backup</span></pre>
+<pre>0 3 * * * cd /opt/atende-leads &amp;&amp; <span class="k">docker compose exec</span> -T atende ./atende backup --dados /dados --saida /dados/.backup-cron.tar.gz &amp;&amp; install -d -m 700 /opt/atende-leads-backups &amp;&amp; f=/opt/atende-leads-backups/leads-$(date +\%F).tar.gz &amp;&amp; mv /opt/arckhe-atende-leads/dados/.backup-cron.tar.gz $f &amp;&amp; chmod 600 $f &amp;&amp; find /opt/atende-leads-backups -name 'leads-*.tar.gz' -mtime +30 -delete <span class="c"># atende-leads-backup</span></pre>
   </div></div>
   <div class="step"><div class="b">8</div><div>
     <h3>Restaurar</h3>
@@ -461,7 +461,7 @@ leads.seudominio.com { reverse_proxy 127.0.0.1:8080 }</pre>
     <div class="pill">Python 3 (biblioteca padrão)</div><div class="pill">SQLite</div><div class="pill">Evolution API</div><div class="pill">Telegram Bot API</div><div class="pill">Docker</div>
     <p style="margin-top:18px">atende-leads · licença MIT, conteúdo aberto e gratuito ·
       <a href="https://github.com/linnoff88-dev/arckhe-atende-leads">linnoff88-dev/arckhe-atende-leads</a> ·
-      <a href="https://linnoff88-dev.github.io/arckhe-ai">ARCKHÉ.AI</a></p>
+      <a href="https://linnoff88-dev.github.io/arckhe-atende-leads/arckhe-ai">ARCKHÉ.AI</a></p>
   </div>
 </footer>
 
